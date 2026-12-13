@@ -7,19 +7,27 @@
     <link rel="stylesheet" href="options.css">
   </head>
   <body>
-    <main>
-      <p class="eyebrow">TWITCH VOLUME BALANCE</p>
-      <h1>保存済みチャンネル</h1>
-      <p class="lead">配信ページで保存した音量補正を確認・削除できます。</p>
-      <div class="sync-note"><span></span>Chrome Syncで端末間同期</div>
-      <div class="toolbar">
-        <button id="exportSettings" class="primary" type="button">JSONを書き出す</button>
-        <button id="importSettings" type="button">JSONを読み込む</button>
-        <input id="importFile" type="file" accept="application/json,.json" hidden>
-      </div>
+    <main class="page">
+      <header class="page-header">
+        <div class="title-group">
+          <h1>保存済みチャンネル</h1>
+          <span id="count" class="count"></span>
+        </div>
+        <div class="toolbar">
+          <button id="exportSettings" type="button">書き出し</button>
+          <button id="importSettings" type="button">読み込み</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
       <p id="message" class="message" role="status"></p>
-      <section id="list" aria-live="polite"></section>
-      <button id="clearAll" class="danger" type="button">すべての設定を削除</button>
+
+      <section id="list" class="list" aria-live="polite"></section>
+
+      <footer class="page-footer">
+        <span class="sync-note">Chrome Sync で同期</span>
+        <button id="clearAll" class="danger" type="button">すべて削除</button>
+      </footer>
     </main>
     <script src="../lib/storage.js"></script>
     <script src="options.js"></script>

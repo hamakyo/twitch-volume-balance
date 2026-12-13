@@ -8,71 +8,57 @@
   </head>
   <body>
     <main class="panel">
-      <header class="header">
-        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div>
-          <p class="eyebrow">TWITCH</p>
-          <h1>Volume Balance</h1>
-        </div>
-        <label class="switch" title="拡張機能を有効にする">
-          <input id="enabled" type="checkbox" checked>
-          <span></span>
-        </label>
-      </header>
+      <section id="loading" class="state-message">接続しています…</section>
 
-      <section id="loading" class="state-card">Twitch と接続しています…</section>
-
-      <section id="unsupported" class="state-card hidden">
-        <strong id="unsupportedTitle">Twitch の配信またはアーカイブページを開いてください</strong>
-        <span id="unsupportedText">すでに開いている場合は、拡張機能の追加後にページを再読み込みします。</span>
+      <section id="unsupported" class="state-message hidden">
+        <p id="unsupportedTitle" class="state-title">Twitch の配信・アーカイブで操作できます</p>
+        <p id="unsupportedText" class="state-text">すでに開いている場合はページを再読み込みしてください。</p>
       </section>
 
-      <section id="controls" class="hidden">
-        <div class="channel-row">
-          <div>
-            <span class="label">現在のチャンネル</span>
-            <strong id="channelName">—</strong>
-          </div>
-          <span id="connection" class="status">待機中</span>
-        </div>
+      <section id="controls" class="controls hidden">
+        <header class="channel-header">
+          <strong id="channelName">—</strong>
+          <label class="switch" title="音量補正の有効・無効">
+            <input id="enabled" type="checkbox" checked aria-label="音量補正を有効にする">
+            <span></span>
+          </label>
+        </header>
 
-        <div class="meter-card">
+        <div class="gain-block">
           <div class="value-row">
-            <span>音量補正</span>
             <output id="gainValue" for="gain">100%</output>
+            <span id="connection" class="status">待機中</span>
           </div>
           <input id="gain" type="range" min="0" max="200" step="5" value="100" aria-label="音量補正">
-          <div class="scale"><span>0</span><span>100</span><span>200%</span></div>
-          <div class="live-meter" aria-label="現在の出力レベル">
-            <div class="meter-label"><span>出力レベル</span><output id="meterValue">待機</output></div>
-            <div class="meter-track"><span id="meterFill"></span></div>
+          <div class="scale" aria-hidden="true"><span>0%</span><span>100%</span><span>200%</span></div>
+          <div id="meterTrack" class="meter-track" role="meter" aria-label="出力レベル" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="meterFill"></span>
           </div>
         </div>
 
-        <div class="presets" aria-label="プリセット">
+        <div class="presets" role="group" aria-label="プリセット">
           <button type="button" data-gain="0.75">75%</button>
           <button type="button" data-gain="1">100%</button>
           <button type="button" data-gain="1.25">125%</button>
           <button type="button" data-gain="1.5">150%</button>
         </div>
 
-        <p id="saveHint" class="hint">設定はこのチャンネル専用として保存され、次回から自動で適用されます。</p>
         <div id="warning" class="warning hidden" role="status"></div>
+      </section>
 
-        <details class="shortcuts">
-          <summary>キーボードショートカット</summary>
-          <div class="shortcut-grid">
-            <span>5%上げる</span><kbd data-mac="⌘">Alt</kbd><b>＋</b><kbd>Shift</kbd><b>＋</b><kbd>↑</kbd>
-            <span>5%下げる</span><kbd data-mac="⌘">Alt</kbd><b>＋</b><kbd>Shift</kbd><b>＋</b><kbd>↓</kbd>
-            <span>100%に戻す</span><kbd data-mac="⌘">Alt</kbd><b>＋</b><kbd>Shift</kbd><b>＋</b><kbd>0</kbd>
-            <span>有効切替</span><kbd data-mac="⌘">Alt</kbd><b>＋</b><kbd>Shift</kbd><b>＋</b><kbd>M</kbd>
-          </div>
-        </details>
-
-        <footer>
-          <button id="reset" class="text-button" type="button">このチャンネルをリセット</button>
+      <footer class="footer">
+        <button id="reset" class="text-button hidden" type="button">リセット</button>
+        <div class="footer-actions">
+          <button id="toggleShortcuts" class="text-button" type="button" aria-expanded="false" aria-controls="shortcutsPanel">ショートカット</button>
           <button id="openOptions" class="text-button" type="button">保存済み一覧</button>
-        </footer>
+        </div>
+      </footer>
+
+      <section id="shortcutsPanel" class="shortcuts hidden" aria-label="キーボードショートカット">
+        <div class="shortcut-row"><span>5%上げる</span><span class="keys"><kbd data-mac="⌘">Alt</kbd><kbd>Shift</kbd><kbd>↑</kbd></span></div>
+        <div class="shortcut-row"><span>5%下げる</span><span class="keys"><kbd data-mac="⌘">Alt</kbd><kbd>Shift</kbd><kbd>↓</kbd></span></div>
+        <div class="shortcut-row"><span>100%に戻す</span><span class="keys"><kbd data-mac="⌘">Alt</kbd><kbd>Shift</kbd><kbd>0</kbd></span></div>
+        <div class="shortcut-row"><span>有効切替</span><span class="keys"><kbd data-mac="⌘">Alt</kbd><kbd>Shift</kbd><kbd>M</kbd></span></div>
       </section>
     </main>
     <script src="popup.js"></script>

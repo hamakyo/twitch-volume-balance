@@ -3,6 +3,7 @@
 
   const storage = globalThis.TwitchVolumeStorage;
   const list = document.querySelector("#list");
+  const count = document.querySelector("#count");
   const clearAll = document.querySelector("#clearAll");
   const exportButton = document.querySelector("#exportSettings");
   const importButton = document.querySelector("#importSettings");
@@ -23,6 +24,7 @@
     const { gains } = await storage.loadSettings();
     const entries = Object.entries(gains).sort(([a], [b]) => a.localeCompare(b));
     list.replaceChildren();
+    count.textContent = entries.length > 0 ? `${entries.length}件` : "";
     clearAll.disabled = entries.length === 0;
 
     if (entries.length === 0) {
@@ -37,24 +39,25 @@
       const row = document.createElement("article");
       row.className = "row";
 
-      const info = document.createElement("div");
-      info.className = "channel";
-      const name = document.createElement("strong");
+      const name = document.createElement("span");
+      name.className = "channel-name";
       name.textContent = displayName(channel);
+
+      const percentage = Math.round(Number(gain) * 100);
       const value = document.createElement("span");
-      value.textContent = `音量補正 ${Math.round(Number(gain) * 100)}%`;
-      info.append(name, value);
+      value.className = percentage === 100 ? "gain-value" : "gain-value adjusted";
+      value.textContent = `${percentage}%`;
 
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "削除";
       remove.addEventListener("click", async () => {
         await storage.removeChannel(channel);
-        showMessage(`${channel} の設定を削除しました。`);
+        showMessage(`${displayName(channel)} の設定を削除しました。`);
         render();
       });
 
-      row.append(info, remove);
+      row.append(name, value, remove);
       list.append(row);
     }
   }
