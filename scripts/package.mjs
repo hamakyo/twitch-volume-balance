@@ -33,8 +33,10 @@ const archivedNames = archive.getEntries().map((entry) => entry.entryName);
 for (const required of ["manifest.json", "background.js", "content/bridge.js", "popup/popup.html"]) {
   if (!archivedNames.includes(required)) throw new Error(`ZIP に ${required} が含まれていません`);
 }
-if (archivedNames.some((name) => name.startsWith("tests/") || name === "package.json")) {
-  throw new Error("ZIP に開発専用ファイルが混入しています");
+const forbiddenPrefixes = ["tests/", "docs/", "store/", "scripts/", "release/"];
+const forbiddenFiles = new Set(["package.json", "package-lock.json", "PRIVACY.md", "README.md"]);
+if (archivedNames.some((name) => forbiddenFiles.has(name) || forbiddenPrefixes.some((prefix) => name.startsWith(prefix)))) {
+  throw new Error("ZIP に開発専用またはストア提出用ファイルが混入しています");
 }
 
 console.log(`package: ${path.relative(root, outputPath)} (${archivedNames.length} entries)`);
